@@ -1,0 +1,171 @@
+# 小红书平台配置
+xiaohongshu:
+  name: "小红书"
+  base_url: "https://www.xiaohongshu.com"
+  search_url: "https://www.xiaohongshu.com/search_result"
+
+  search:
+    keywords: ["人力资源", "企业管理", "企业文化", "人工智能"]
+    exclude_keywords: ["招聘", "课程", "考试", "合作"]
+    filters:
+      time_range: "1day"
+      sort_type: "most_comments"
+      max_results: 20
+      select_count: 3
+
+  selection:
+    title_max_length: 20
+    content_max_length: 300
+    topics_count: 10
+    style_tone: "口语化"
+
+  selectors:
+    search_input: "input[placeholder*='搜索']"
+    search_button: "button[type='submit']"
+    filter_time: "div[data-testid='filter-time']"
+    filter_sort: "div[data-testid='filter-sort']"
+    content_list: "div[data-testid='search-result-list'] > div"
+    title: "a[title], .title"
+    content: ".content-text, .desc"
+    comments: ".comment-count, .interact-info"
+    author: ".author-name, .username"
+    publish_time: ".publish-time, .time"
+
+# 抖音平台配置
+douyin:
+  name: "抖音"
+  base_url: "https://www.douyin.com"
+  search_url: "https://www.douyin.com/search"
+
+  search:
+    keywords: ["人力资源", "企业管理", "企业文化", "人工智能"]
+    exclude_keywords: ["招聘", "课程", "考试", "合作"]
+    filters:
+      time_range: "6months"  # 半年内
+      sort_type: "most_comments"  # 最多评论
+      max_results: 20
+      select_count: 3
+
+  selection:
+    title_max_length: 30
+    content_max_length: 300
+    topics_count: 5
+    style_tone: "口语化"
+
+  selectors:
+    search_input: "input[type='search'], input[placeholder*='搜索']"
+    search_button: "button[data-e2e='search-button']"
+    filter_time: "[data-e2e='filter-time']"
+    filter_sort: "[data-e2e='filter-sort']"
+    content_list: "[data-e2e='search-result-list'] > div"
+    title: "a[title], .video-title, h3"
+    content: ".video-desc, .content"
+    comments: ".comment-count, [data-e2e='comment-count']"
+    author: ".author-name, .username"
+    publish_time: ".publish-time, .time"
+
+# 微博平台配置
+weibo:
+  name: "微博"
+  base_url: "https://weibo.com"
+  search_url: "https://s.weibo.com/weibo"
+
+  search:
+    keywords: ["人力资源", "企业管理", "企业文化", "人工智能"]
+    exclude_keywords: ["招聘", "课程", "考试", "合作"]
+    filters:
+      time_range: "recent"  # 最新
+      sort_type: "default"
+      max_results: 30
+      select_count: 3
+
+  selection:
+    title_max_length: 30
+    content_max_length: 300
+    topics_count: 5
+    style_tone: "口语化"
+
+  selectors:
+    search_input: "input[name='q'], #search_input"
+    search_button: ".search-btn, .btn_search"
+    content_list: ".card-wrap, .feed-item"
+    title: ".feed-text, .content"
+    content: ".feed-text, .content"
+    comments: ".comment-num, .act-comm"
+    author: ".name, .author"
+    publish_time: ".time, .from"
+
+# 哔哩哔哩平台配置
+bilibili:
+  name: "哔哩哔哩"
+  base_url: "https://www.bilibili.com"
+  search_url: "https://search.bilibili.com"
+
+  search:
+    keywords: ["人力资源", "企业管理", "企业文化", "人工智能"]
+    exclude_keywords: ["招聘", "课程", "考试", "合作"]
+    filters:
+      time_range: "1week"  # 最近一周
+      sort_type: "most_danmaku"  # 最多弹幕
+      max_results: 20
+      select_count: 3
+
+  selection:
+    title_max_length: 30
+    content_max_length: 300
+    topics_count: 5
+    style_tone: "口语化"
+
+  selectors:
+    search_input: "input[name='keyword'], .search-input-el"
+    search_button: ".search-btn, .bili-search-btn"
+    filter_time: ".vui_tabs--nav-item"
+    filter_sort: ".vui_tabs--nav-item"
+    content_list: ".video-page-card, .bili-video-card"
+    title: ".bili-video-card__info--tit, a.title"
+    content: ".bili-video-card__info--desc, .desc"
+    comments: ".bili-video-card__stats--item, .dm-count"
+    author: ".up-name, .author"
+    publish_time: ".bili-video-card__info--date, .pubdate"
+
+# 快手平台配置
+kuaishou:
+  name: "快手"
+  base_url: "https://www.kuaishou.com"
+  search_url: "https://www.kuaishou.com/search/video"
+
+  search:
+    keywords: ["人力资源", "企业管理", "企业文化", "人工智能"]
+    exclude_keywords: ["招聘", "课程", "考试", "合作"]
+    filters:
+      time_range: "recent"  # 最新
+      sort_type: "most_likes"  # 最多点赞
+      max_results: 20
+      select_count: 3
+
+  selection:
+    title_max_length: 30
+    content_max_length: 300
+    topics_count: 3
+    style_tone: "口语化"
+
+  selectors:
+    search_input: "input[placeholder*='搜索'], .search-input"
+    search_button: ".search-button, .search-btn"
+    content_list: ".video-card, .photo-item"
+    title: ".video-title, .caption"
+    content: ".video-desc, .caption"
+    comments: ".comment-count, .like-count"
+    author: ".user-name, .author"
+    publish_time: ".upload-time, .time"
+
+# Chrome DevTools 通用配置
+chrome:
+  viewport:
+    width: 1920
+    height: 1080
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  timeout:
+    page_load: 30000
+    element_wait: 10000
+    search_delay: 2000

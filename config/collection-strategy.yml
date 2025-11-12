@@ -1,0 +1,134 @@
+# 内容收集策略配置
+
+# 平台收集策略
+platforms:
+  xiaohongshu:
+    primary: "browser"      # 主要使用浏览器收集器
+    fallback: "rsshub"       # 备用RSSHub
+    reasons:
+      - "需要登录获取完整内容"
+      - "复杂的筛选条件"
+      - "实时热门内容"
+
+  douyin:
+    primary: "browser"       # 只能使用浏览器收集器
+    fallback: "none"
+    reasons:
+      - "没有公开RSS接口"
+      - "需要登录验证"
+      - "反爬虫机制较强"
+
+  weibo:
+    primary: "rsshub"        # 优先使用RSSHub
+    fallback: "browser"      # 备用浏览器
+    reasons:
+      - "RSSHub有良好支持"
+      - "搜索结果相对稳定"
+      - "速度快，资源消耗少"
+
+  bilibili:
+    primary: "rsshub"        # 优先使用RSSHub
+    fallback: "browser"      # 备用浏览器
+    reasons:
+      - "视频信息RSS稳定"
+      - "搜索结果结构化"
+      - "数据质量较高"
+
+  kuaishou:
+    primary: "browser"       # 只能使用浏览器收集器
+    fallback: "none"
+    reasons:
+      - "没有公开RSS接口"
+      - "需要登录验证"
+
+# RSSHub配置
+rsshub:
+  base_url: "http://localhost:1200"
+  timeout: 10000
+  retry_count: 3
+  routes:
+    weibo_search: "/weibo/search/{keyword}"
+    bilibili_search: "/bilibili/search/{keyword}"
+    zhihu_search: "/zhihu/search/{keyword}"
+
+# 收集策略优先级
+strategy:
+  speed_priority: 70          # 速度权重 (0-100)
+  quality_priority: 80         # 质量权重 (0-100)
+  stability_priority: 90       # 稳定性权重 (0-100)
+
+# 自动切换条件
+auto_switch:
+  rsshub_failures: 3           # RSSHub连续失败3次后切换
+  browser_failures: 2          # 浏览器连续失败2次后切换
+  response_timeout: 30000      # 响应超时时间(ms)
+
+# 数据质量要求
+quality_requirements:
+  min_content_length: 50       # 最小内容长度
+  max_age_hours: 24           # 最大内容时效(小时)
+  must_have:                  # 必须包含的字段
+    - "title"
+    - "content"
+    - "url"
+
+# 关键词搜索过滤规则
+search_filters:
+  # 人力资源关键词排除规则
+  human_resources:
+    keyword: "人力资源"
+    exclude_keywords:
+      - "招聘"        # 排除招聘相关内容
+      - "合作"        # 排除合作推广内容
+      - "课程"        # 排除课程培训广告
+      - "求职"        # 排除求职招聘信息
+      - "猎头"        # 排除猎头服务
+      - "外包"        # 排除外包服务
+      - "兼职"        # 排除兼职招聘
+    include_keywords:
+      - "管理"        # 包含管理相关内容
+      - "数字化"      # 包含数字化转型
+      - "效能"        # 包含效能提升
+      - "战略"        # 包含战略规划
+      - "组织"        # 包含组织发展
+      - "文化"        # 包含企业文化
+      - "绩效"        # 包含绩效管理
+      - "培训"        # 包含员工培训
+      - "发展"        # 包含员工发展
+      - "体系"        # 包含HR体系
+
+  # 企业管理关键词包含规则
+  enterprise_management:
+    keyword: "企业管理"
+    include_keywords:
+      - "数字化"        # 数字化转型
+      - "创新"        # 创新管理
+      - "战略"        # 战略管理
+      - "组织"        # 组织管理
+      - "流程"        # 流程优化
+      - "效率"        # 效率提升
+      - "文化"        # 企业文化
+      - "变革"        # 变革管理
+
+  # 企业文化关键词包含规则
+  corporate_culture:
+    keyword: "企业文化"
+    include_keywords:
+      - "价值观"        # 企业价值观
+      - "团队建设"      # 团队建设
+      - "员工体验"      # 员工体验
+      - "组织氛围"      # 组织氛围
+      - "文化落地"      # 文化实施
+      - "文化传播"      # 文化推广
+
+  # 人工智能关键词包含规则
+  artificial_intelligence:
+    keyword: "人工智能"
+    include_keywords:
+      - "AI应用"        # AI应用场景
+      - "智能化"        # 智能化改造
+      - "机器学习"      # 机器学习
+      - "深度学习"      # 深度学习
+      - "算法"          # 算法应用
+      - "数据分析"      # 数据分析
+      # 排除过于技术化的内容

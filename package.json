@@ -1,0 +1,44 @@
+{
+  "name": "xiaohongshu-collector",
+  "version": "1.0.0",
+  "description": "小红书智能内容收集和二次创作工具",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test src/**/*.test.js",
+    "dev": "node --watch src/index.js",
+    "collect": "node src/index.js",
+    "demo": "node src/demo.js"
+  },
+  "keywords": [
+    "xiaohongshu",
+    "content-collector",
+    "chrome-devtools",
+    "ai-content",
+    "social-media"
+  ],
+  "author": "Claude Code Skill",
+  "license": "MIT",
+  "dependencies": {
+    "chrome-remote-interface": "^0.33.0",
+    "js-yaml": "^4.1.0",
+    "nodemailer": "^7.0.10",
+    "puppeteer-core": "^21.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.8.0"
+  },
+  "skill": {
+    "category": "automation",
+    "platforms": [
+      "xiaohongshu"
+    ],
+    "capabilities": [
+      "web-scraping",
+      "content-analysis",
+      "ai-generation"
+    ],
+    "chrome-devtools": true
+  }
+}
